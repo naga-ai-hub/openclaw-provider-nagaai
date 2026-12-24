@@ -67,14 +67,20 @@ function perMillion(price: unknown): number {
   return Math.round(value * 1e12) / 1e6;
 }
 
+/** The price rows of `pricing`: the list itself, or its `meters` when `pricing` is an object. */
+function readPriceRows(pricing: unknown): unknown[] {
+  const rows = isRecord(pricing) ? pricing.meters : pricing;
+  return Array.isArray(rows) ? rows : [];
+}
+
 /**
- * Reads the unconditional token prices from the `pricing` rows.
+ * Reads the unconditional token prices from the price rows.
  * Rows with `conditions` (long-context tiers and the like) are left out:
  * OpenClaw keeps one price per meter, and the base price is the common case.
  */
 function readCost(pricing: unknown): ModelDefinition["cost"] {
   const prices = new Map<string, number>();
-  for (const row of Array.isArray(pricing) ? pricing : []) {
+  for (const row of readPriceRows(pricing)) {
     if (!isRecord(row) || row.unit !== "token" || typeof row.meter !== "string") {
       continue;
     }

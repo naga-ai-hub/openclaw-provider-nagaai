@@ -60,6 +60,16 @@ describe("mapModelRow", () => {
     expect(mapModelRow(claude)?.cost.input).toBe(1);
   });
 
+  it("reads the price rows from pricing when it is a list", () => {
+    expect(Array.isArray(claude!.pricing)).toBe(true);
+    expect(mapModelRow(claude)?.cost).toEqual({ input: 1, output: 5, cacheRead: 0.05, cacheWrite: 0 });
+  });
+
+  it("reads the price rows from pricing.meters when pricing is an object", () => {
+    const pricing = { prompt: "0.000001", completion: "0.000005", meters: claude!.pricing };
+    expect(mapModelRow({ ...claude, pricing })?.cost).toEqual({ input: 1, output: 5, cacheRead: 0.05, cacheWrite: 0 });
+  });
+
   it("drops models that do not chat", () => {
     expect(mapModelRow(image)).toBeUndefined();
   });

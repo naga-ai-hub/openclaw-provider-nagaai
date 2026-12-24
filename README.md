@@ -73,7 +73,7 @@ Each catalog row maps to an OpenClaw model:
 | `contextWindow` | `operations[chat].limits.context_window`                               |
 | `input`         | `["text", "image"]` when `architecture.input_modalities` has `image`   |
 | `reasoning`     | `true` when `operations[chat].parameters` has `reasoning_effort`        |
-| `cost`          | unconditional `pricing` rows, from USD per token to USD per million tokens |
+| `cost`          | unconditional price rows (`pricing` when it is a list, `pricing.meters` when it is an object), from USD per token to USD per million tokens |
 
 NagaAI accepts the reasoning effort scale `none` to `xhigh` for every
 reasoning model and maps each level to the nearest one the model supports.
